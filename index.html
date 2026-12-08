@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jogar Demo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   /* ====== CONFIG RÁPIDA: troque os links no <script> no fim do arquivo ====== */
   :root {
@@ -161,18 +162,18 @@
 <script>
   // ================== EDITE AQUI ==================
   const CONFIG = {
-    homeUrl:   "https://corgibet2.com/",        // link do ícone de Home (site oficial)
-    loginUrl:  "https://corgibet2.com/",        // link do botão Entrar (site oficial)
-    signupUrl: "https://corgibet2.com/mnremr",  // link do botão Cadastrar (seu link)
+    // link para onde vão o ícone de Home, Entrar, Cadastrar e Criar conta
+    siteUrl:   "https://kenoro7.com/casino?cxd=36990_834219_|afp10:Facebook&vcntr=1&afp10=Facebook&bta=36990&nci=5377&utm_campaign=61242668",
     iframeUrl: "https://corgibet2.com/games/chickenroad2/index.html?v=1791052780&lang=br&langLock=1&country=BR&currency=BRL" // src do jogo
   };
   // ================================================
 
   const $ = (id) => document.getElementById(id);
-  $("logo").href = CONFIG.homeUrl;
-  $("login-btn").href = CONFIG.loginUrl;
-  $("signup-btn").href = CONFIG.signupUrl;
-  $("signup-btn-2").href = CONFIG.signupUrl;
+  ["logo", "login-btn", "signup-btn", "signup-btn-2"].forEach((id) => {
+    $(id).href = CONFIG.siteUrl;
+    $(id).target = "_blank";
+    $(id).rel = "noopener";
+  });
   if (/^https?:\/\//.test(CONFIG.iframeUrl)) $("game-frame").src = CONFIG.iframeUrl;
 
   $("fullscreen-btn").addEventListener("click", () => {
